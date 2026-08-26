@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>快递合作入驻申请</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f0f2f5;color:#1d2129;font-size:15px;line-height:1.5}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:#f0f2f5}
+.hero{background:linear-gradient(135deg,#165dff,#4080ff);color:#fff;padding:28px 22px 22px}
+.hero h1{font-size:20px;font-weight:600;margin-bottom:6px}
+.hero p{font-size:13px;opacity:.9;line-height:1.6}
+.steps{display:flex;padding:16px 22px;background:#fff;gap:6px;position:sticky;top:0;z-index:10;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.step{flex:1;text-align:center;font-size:12px;color:#c9cdd4;position:relative}
+.step.on{color:#165dff;font-weight:600}
+.step.done{color:#00b42a}
+.step .num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#f0f2f5;color:#86909c;align-items:center;justify-content:center;font-size:12px;margin-bottom:4px;font-weight:600}
+.step.on .num{background:#165dff;color:#fff}
+.step.done .num{background:#00b42a;color:#fff}
+.pane{padding:18px 22px 100px}
+.sec{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px}
+.sec-t{font-size:14px;font-weight:600;margin-bottom:14px;padding-left:9px;border-left:3px solid #165dff;display:flex;align-items:center;justify-content:space-between}
+.fi{margin-bottom:15px}
+.fi:last-child{margin-bottom:0}
+.fl{display:block;font-size:13px;color:#4e5969;margin-bottom:7px;font-weight:500}
+.fl.r::after{content:' *';color:#f53f3f}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #e5e6eb;border-radius:9px;font-size:15px;font-family:inherit;outline:none;background:#fff;transition:border .15s;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:#165dff}
+input::placeholder,textarea::placeholder{color:#c9cdd4}
+.hint{font-size:12px;color:#86909c;margin-top:5px;line-height:1.5}
+.hint.warn{color:#d46b08}
+.hint.ok{color:#00b42a}
+.type-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.type-card{border:2px solid #e5e6eb;border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer;transition:all .15s;background:#fff}
+.type-card.on{border-color:#165dff;background:#f0f6ff}
+.type-card .ic{font-size:34px;margin-bottom:10px}
+.type-card .tt{font-size:15px;font-weight:600;margin-bottom:5px}
+.type-card .ds{font-size:11px;color:#86909c;line-height:1.5}
+.acct{border:1.5px solid #e5e6eb;border-radius:10px;padding:14px;margin-bottom:12px;position:relative}
+.acct.private{border-color:#ffd591;background:#fffbf0}
+.acct-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.acct-head select{width:auto;padding:5px 10px;font-size:13px;border-radius:7px}
+.chip{font-size:11px;padding:3px 9px;border-radius:12px;font-weight:500}
+.chip-b{background:#e8f3ff;color:#165dff}
+.chip-w{background:#fff7e8;color:#ff7d00}
+.mini-btn{padding:5px 11px;font-size:12px;border:1px solid #e5e6eb;border-radius:7px;background:#fff;cursor:pointer;color:#4e5969}
+.mini-btn.del{color:#f53f3f;border-color:#ffd0cc}
+.add-acct{width:100%;padding:11px;border:1.5px dashed #c9cdd4;border-radius:10px;background:#fafbfc;color:#165dff;font-size:14px;cursor:pointer;font-weight:500}
+.up-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.up-box{border:1.5px dashed #d9d9d9;border-radius:11px;aspect-ratio:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:#fafbfc;position:relative;overflow:hidden;transition:all .15s}
+.up-box.done{border-color:#00b42a;border-style:solid}
+.up-box .up-ic{font-size:30px;margin-bottom:6px}
+.up-box .up-tx{font-size:12px;color:#86909c;text-align:center;padding:0 8px}
+.up-box.done .up-tx{color:#00b42a}
+.up-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.up-box .change{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px;text-align:center}
+.up-lb{font-size:13px;color:#4e5969;margin-bottom:6px;font-weight:500}
+.up-lb.r::after{content:' *';color:#f53f3f}
+.footer{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;background:#fff;padding:12px 22px;box-shadow:0 -2px 12px rgba(0,0,0,.06);display:flex;gap:12px;z-index:20}
+.btn{flex:1;padding:13px;border-radius:10px;border:none;font-size:15px;font-weight:600;cursor:pointer}
+.btn-g{background:#f2f3f5;color:#4e5969}
+.btn-p{background:#165dff;color:#fff}
+.btn-p:disabled{opacity:.5}
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;padding:14px 22px;border-radius:10px;font-size:14px;z-index:999;display:none;max-width:80%;text-align:center}
+.done-screen{text-align:center;padding:60px 30px}
+.done-screen .ic{font-size:64px;margin-bottom:20px}
+.done-screen h2{font-size:22px;margin-bottom:12px}
+.done-screen p{color:#86909c;font-size:14px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hero">
+    <h1>🚚 快递合作入驻申请</h1>
+    <p>常州电优闪供应链管理有限公司 · 诚邀您成为合作伙伴<br>请如实填写以下信息，我们将尽快审核</p>
+  </div>
+
+  <div class="steps" id="steps">
+    <div class="step on" id="step-0"><div class="num">1</div>入驻类型</div>
+    <div class="step" id="step-1"><div class="num">2</div>基本信息</div>
+    <div class="step" id="step-2"><div class="num">3</div>收款账户</div>
+    <div class="step" id="step-3"><div class="num">4</div>证件上传</div>
+  </div>
+
+  <!-- 第0步:类型 -->
+  <div class="pane" id="pane-0">
+    <div class="sec">
+      <div class="sec-t">请选择入驻类型</div>
+      <div class="type-pick">
+        <div class="type-card" id="tc-company" onclick="pickType('company')">
+          <div class="ic">🏢</div><div class="tt">公司入驻</div>
+          <div class="ds">企业、公司主体<br>提供营业执照</div>
+        </div>
+        <div class="type-card" id="tc-person" onclick="pickType('person')">
+          <div class="ic">👤</div><div class="tt">个人入驻</div>
+          <div class="ds">个人、个体户<br>提供身份证</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第1步:基本信息 -->
+  <div class="pane" id="pane-1" style="display:none">
+    <div class="sec" id="sec-company-basic">
+      <div class="sec-t">公司基本信息</div>
+      <div class="fi"><label class="fl r">公司全称</label><input id="c-name" placeholder="与营业执照完全一致"></div>
+      <div class="fi"><label class="fl r">统一社会信用代码</label><input id="c-code" placeholder="18位"></div>
+      <div class="fi"><label class="fl r">法定代表人</label><input id="c-legal" placeholder="姓名"></div>
+      <div class="fi"><label class="fl r">联系人</label><input id="c-contact" placeholder="日常对接人"></div>
+      <div class="fi"><label class="fl r">联系电话</label><input id="c-phone" type="tel" placeholder="手机号或固话"></div>
+      <div class="fi"><label class="fl">邮箱</label><input id="c-email" type="email" placeholder="接收审核通知，选填"></div>
+      <div class="fi"><label class="fl r">公司地址</label><input id="c-addr" placeholder="详细地址"></div>
+      <div class="fi"><label class="fl r">e签宝账号</label><input id="c-esign" placeholder="贵司在e签宝注册的账号">
+        <div class="hint">用于后续推送电子签章文件，如暂无请联系我方协助注册</div></div>
+    </div>
+    <div class="sec" id="sec-person-basic" style="display:none">
+      <div class="sec-t">个人基本信息</div>
+      <div class="fi"><label class="fl r">联系人姓名</label><input id="p-name" placeholder="真实姓名"></div>
+      <div class="fi"><label class="fl r">身份证号</label><input id="p-idno" placeholder="18位身份证号"></div>
+      <div class="fi"><label class="fl r">联系电话</label><input id="p-phone" type="tel" placeholder="手机号"></div>
+      <div class="fi"><label class="fl">邮箱</label><input id="p-email" type="email" placeholder="接收审核通知，选填"></div>
+      <div class="fi"><label class="fl">公司全称</label><input id="p-biz-name" placeholder="如有公司请填写，选填"></div>
+      <div class="fi"><label class="fl">统一社会信用代码</label><input id="p-biz-no" placeholder="18位，选填"></div>
+      <div class="fi"><label class="fl r">居住地址</label><input id="p-addr" placeholder="详细地址"></div>
+      <div class="fi"><label class="fl r">e签宝账号</label><input id="p-esign" placeholder="您在e签宝注册的账号">
+        <div class="hint">用于后续推送电子签章文件，如暂无请联系我方协助注册</div></div>
+    </div>
+  </div>
+
+  <!-- 第2步:收款账户 -->
+  <div class="pane" id="pane-2" style="display:none">
+    <div class="sec">
+      <div class="sec-t">收款账户 <button class="mini-btn" onclick="addAccount()" style="border-color:#165dff;color:#165dff">＋ 添加</button></div>
+      <div class="hint warn" style="margin-bottom:12px">💡 可添加多个账户（对公/对私）。对私账户户名须与法人/本人一致，否则需另签授权委托书</div>
+      <div id="acct-list"></div>
+    </div>
+  </div>
+
+  <!-- 第3步:证件上传 -->
+  <div class="pane" id="pane-3" style="display:none">
+    <div class="sec" id="sec-company-files">
+      <div class="sec-t">上传证件照片</div>
+      <div class="hint" style="margin-bottom:14px">请拍摄清晰、四角完整的彩色照片，支持 JPG/PNG，单张不超过 10MB</div>
+      <div class="up-lb r">营业执照</div>
+      <div class="up-grid" style="grid-template-columns:1fr;margin-bottom:16px"><div class="up-box" onclick="pickFile('f-license')" id="ub-f-license"><div class="up-ic">📋</div><div class="up-tx">点击拍照/上传营业执照</div></div></div>
+      <div class="up-lb r">法人身份证</div>
+      <div class="up-grid" style="margin-bottom:16px">
+        <div class="up-box" onclick="pickFile('f-id-front')" id="ub-f-id-front"><div class="up-ic">🪪</div><div class="up-tx">人像面</div></div>
+        <div class="up-box" onclick="pickFile('f-id-back')" id="ub-f-id-back"><div class="up-ic">🪪</div><div class="up-tx">国徽面</div></div>
+      </div>
+      <div class="up-lb r">银行卡（主收款账户）</div>
+      <div class="up-grid">
+        <div class="up-box" onclick="pickFile('f-card-front')" id="ub-f-card-front"><div class="up-ic">💳</div><div class="up-tx">正面</div></div>
+        <div class="up-box" onclick="pickFile('f-card-back')" id="ub-f-card-back"><div class="up-ic">💳</div><div class="up-tx">背面</div></div>
+      </div>
+    </div>
+    <div class="sec" id="sec-person-files" style="display:none">
+      <div class="sec-t">上传证件照片</div>
+      <div class="hint" style="margin-bottom:14px">请拍摄清晰、四角完整的彩色照片，支持 JPG/PNG，单张不超过 10MB</div>
+      <div class="up-lb r">身份证</div>
+      <div class="up-grid" style="margin-bottom:16px">
+        <div class="up-box" onclick="pickFile('pf-id-front')" id="ub-pf-id-front"><div class="up-ic">🪪</div><div class="up-tx">人像面</div></div>
+        <div class="up-box" onclick="pickFile('pf-id-back')" id="ub-pf-id-back"><div class="up-ic">🪪</div><div class="up-tx">国徽面</div></div>
+      </div>
+      <div class="up-lb r">银行卡（主收款账户）</div>
+      <div class="up-grid" style="margin-bottom:16px">
+        <div class="up-box" onclick="pickFile('pf-card-front')" id="ub-pf-card-front"><div class="up-ic">💳</div><div class="up-tx">正面</div></div>
+        <div class="up-box" onclick="pickFile('pf-card-back')" id="ub-pf-card-back"><div class="up-ic">💳</div><div class="up-tx">背面</div></div>
+      </div>
+      <div class="up-lb">个体户营业执照（选填）</div>
+      <div class="up-grid" style="grid-template-columns:1fr"><div class="up-box" onclick="pickFile('pf-license')" id="ub-pf-license"><div class="up-ic">📋</div><div class="up-tx">如有请上传</div></div></div>
+    </div>
+    <div id="extra-card-uploads"></div>
+  </div>
+
+  <!-- 提交成功页 -->
+  <div class="pane" id="pane-done" style="display:none">
+    <div class="done-screen">
+      <div class="ic">✅</div>
+      <h2>提交成功！</h2>
+      <p>您的入驻申请已提交<br>我们将在 1-3 个工作日内完成审核<br>审核结果将通过电话或邮件通知您<br><br>感谢您的合作！</p>
+    </div>
+  </div>
+
+  <div class="footer" id="footer">
+    <button class="btn btn-g" id="btn-prev" onclick="prevStep()" style="display:none">上一步</button>
+    <button class="btn btn-p" id="btn-next" onclick="nextStep()">下一步</button>
+  </div>
+
+</div>
+
+<input type="file" id="file-input" accept="image/*" capture="environment" style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ═══ Supabase 配置 ═══ */
+const SB_URL = "https://jqatpbogobscqveruwaz.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxYXRwYm9nb2JzY3F2ZXJ1d2F6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY1MDQ4MTMsImV4cCI6MjEwMjA4MDgxM30.EzdzSktANBEl1LEanV1m0dvt431IsNflf8i54PDFyZg";
+
+// 上传单张图片到 Storage，返回公开URL
+async function uploadImage(key, dataUrl){
+  // dataUrl -> Blob
+  const res = await fetch(dataUrl);
+  const blob = await res.blob();
+  const ext = (blob.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+  const path = 'apply_' + Date.now() + '_' + Math.random().toString(36).slice(2,8) + '_' + key + '.' + ext;
+  const up = await fetch(SB_URL + '/storage/v1/object/apply-files/' + path, {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer '+SB_KEY, 'Content-Type': blob.type },
+    body: blob
+  });
+  if(!up.ok){ throw new Error('图片上传失败 '+up.status); }
+  return SB_URL + '/storage/v1/object/public/apply-files/' + path;
+}
+
+// 插入申请记录
+async function insertApply(row){
+  const res = await fetch(SB_URL + '/rest/v1/partner_apply', {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer '+SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+    body: JSON.stringify(row)
+  });
+  if(!res.ok){ const t=await res.text(); throw new Error('提交失败 '+res.status+' '+t); }
+  return true;
+}
+
+const $ = id => document.getElementById(id);
+let applyType = '';
+let step = 0;
+let accounts = [];
+let files = {};        // 文件占位(演示版只记录文件名/预览)
+let curUploadTarget = '';
+
+function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._t); t._t=setTimeout(()=>t.style.display='none',2000); }
+
+function pickType(t){
+  applyType = t;
+  $('tc-company').classList.toggle('on', t==='company');
+  $('tc-person').classList.toggle('on', t==='person');
+  $('sec-company-basic').style.display = t==='company'?'':'none';
+  $('sec-person-basic').style.display = t==='person'?'':'none';
+  $('sec-company-files').style.display = t==='company'?'':'none';
+  $('sec-person-files').style.display = t==='person'?'':'none';
+}
+
+function showStep(n){
+  step = n;
+  [0,1,2,3].forEach(i=>{
+    $('pane-'+i).style.display = i===n?'':'none';
+    const s = $('step-'+i);
+    s.classList.toggle('on', i===n);
+    s.classList.toggle('done', i<n);
+  });
+  $('pane-done').style.display='none';
+  $('footer').style.display='flex';
+  $('btn-prev').style.display = n>0?'':'none';
+  $('btn-next').textContent = n===3?'提交申请':'下一步';
+  window.scrollTo(0,0);
+  if(n===2 && !accounts.length) addAccount();
+  if(n===3) renderExtraCards();
+}
+
+function nextStep(){
+  if(step===0){ if(!applyType){toast('请选择入驻类型');return;} showStep(1); return; }
+  if(step===1){
+    if(applyType==='company'){
+      if(!$('c-name').value.trim()){toast('请填写公司全称');return;}
+      if(!$('c-legal').value.trim()){toast('请填写法定代表人');return;}
+      if(!$('c-phone').value.trim()){toast('请填写联系电话');return;}
+      if(!$('c-esign').value.trim()){toast('请填写e签宝账号');return;}
+    } else {
+      if(!$('p-name').value.trim()){toast('请填写姓名');return;}
+      if(!$('p-idno').value.trim()){toast('请填写身份证号');return;}
+      if(!$('p-phone').value.trim()){toast('请填写联系电话');return;}
+      if(!$('p-esign').value.trim()){toast('请填写e签宝账号');return;}
+    }
+    showStep(2); return;
+  }
+  if(step===2){
+    if(!accounts.length){toast('请至少添加一个收款账户');return;}
+    for(const a of accounts){ if(!a.bank||!a.no||!a.holder){toast('请补全所有账户信息');return;} }
+    showStep(3); return;
+  }
+  if(step===3){ submitApply(); return; }
+}
+function prevStep(){ if(step>0) showStep(step-1); }
+
+/* 收款账户 */
+function addAccount(){ accounts.push({type:'公',bank:'',no:'',holder:'',code:'',primary:accounts.length===0}); renderAccounts(); }
+function renderAccounts(){
+  $('acct-list').innerHTML = accounts.map((a,i)=>`
+    <div class="acct ${a.type==='私'?'private':''}">
+      <div class="acct-head">
+        <span style="font-size:13px;font-weight:600">账户${i+1}</span>
+        <select onchange="accounts[${i}].type=this.value;renderAccounts()">
+          <option value="公" ${a.type==='公'?'selected':''}>对公账户</option>
+          <option value="私" ${a.type==='私'?'selected':''}>对私账户</option>
+        </select>
+        <label style="font-size:12px;display:flex;align-items:center;gap:3px"><input type="radio" name="prim" ${a.primary?'checked':''} onchange="accounts.forEach((x,j)=>x.primary=j===${i});renderAccounts()" style="width:auto"> 优先</label>
+        ${accounts.length>1?`<button class="mini-btn del" onclick="accounts.splice(${i},1);if(accounts.length&&!accounts.find(x=>x.primary))accounts[0].primary=true;renderAccounts()">删除</button>`:''}
+      </div>
+      ${a.type==='私'?'<div class="hint warn" style="margin-bottom:10px">对私账户户名须与'+(applyType==='company'?'法定代表人':'本人')+'一致</div>':''}
+      <div class="fi"><label class="fl r">开户银行</label><input value="${esc(a.bank)}" oninput="accounts[${i}].bank=this.value" placeholder="如：工商银行XX支行"></div>
+      <div class="fi"><label class="fl r">银行账号</label><input value="${esc(a.no)}" oninput="accounts[${i}].no=this.value" type="tel" placeholder="收款账号"></div>
+      <div class="fi"><label class="fl r">账户户名</label><input value="${esc(a.holder)}" oninput="accounts[${i}].holder=this.value" placeholder="${a.type==='私'?'与身份证姓名一致':'与营业执照一致'}"></div>
+      <div class="fi" style="margin-bottom:0"><label class="fl">联行号</label><input value="${esc(a.code)}" oninput="accounts[${i}].code=this.value" placeholder="跨行转账用，选填"></div>
+    </div>`).join('') + `<button class="add-acct" onclick="addAccount()">＋ 再添加一个收款账户</button>`;
+}
+function esc(s){ return String(s||'').split('"').join('&quot;'); }
+
+/* 对私账户的额外银行卡上传 */
+function renderExtraCards(){
+  const priv = accounts.filter(a=>a.type==='私');
+  const extra = priv.slice(1); // 第1个对私用固定的银行卡框
+  if(!extra.length){ $('extra-card-uploads').innerHTML=''; return; }
+  $('extra-card-uploads').innerHTML = `<div class="sec">
+    <div class="sec-t">其他对私账户银行卡</div>
+    ${extra.map(a=>{
+      const idx = accounts.indexOf(a);
+      return `<div class="up-lb r">账户${idx+1} 银行卡（${a.holder||'未填户名'}）</div>
+      <div class="up-grid" style="margin-bottom:12px">
+        <div class="up-box" onclick="pickFile('xcard-${idx}-f')" id="ub-xcard-${idx}-f"><div class="up-ic">💳</div><div class="up-tx">正面</div></div>
+        <div class="up-box" onclick="pickFile('xcard-${idx}-b')" id="ub-xcard-${idx}-b"><div class="up-ic">💳</div><div class="up-tx">背面</div></div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+/* 文件上传(演示:本地预览) */
+function pickFile(target){ curUploadTarget = target; $('file-input').click(); }
+$('file-input').addEventListener('change', function(){
+  const f = this.files[0]; if(!f) return;
+  if(f.size > 10*1024*1024){ toast('文件超过10MB，请压缩后再传'); this.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = e=>{
+    files[curUploadTarget] = {name:f.name, data:e.target.result};
+    const box = $('ub-'+curUploadTarget);
+    if(box){
+      box.classList.add('done');
+      box.innerHTML = `<img src="${e.target.result}"><div class="change">✓ 已上传，点击更换</div>`;
+    }
+  };
+  reader.readAsDataURL(f);
+  this.value='';
+});
+
+/* 提交(演示版:仅本地提示。正式版将写入 Supabase) */
+async function submitApply(){
+  const req = applyType==='company'
+    ? ['f-license','f-id-front','f-id-back','f-card-front','f-card-back']
+    : ['pf-id-front','pf-id-back','pf-card-front','pf-card-back'];
+  const missing = req.filter(k=>!files[k]);
+  if(missing.length){
+    if(!confirm('还有'+missing.length+'项证件未上传，确认仍要提交吗？')) { return; }
+  }
+  $('btn-next').disabled = true;
+  $('btn-next').textContent = '上传中…请稍候';
+  try{
+    // 1. 上传所有图片
+    const fileUrls = {};
+    const keys = Object.keys(files);
+    for(let i=0;i<keys.length;i++){
+      const k = keys[i];
+      $('btn-next').textContent = '上传证件 '+(i+1)+'/'+keys.length+'…';
+      fileUrls[k] = await uploadImage(k, files[k].data);
+    }
+    // 2. 组装数据
+    $('btn-next').textContent = '提交申请中…';
+    let row;
+    if(applyType==='company'){
+      row = {
+        apply_type:'company',
+        name: $('c-name').value.trim(),
+        credit_code: $('c-code').value.trim(),
+        legal_person: $('c-legal').value.trim(),
+        contact: $('c-contact').value.trim(),
+        phone: $('c-phone').value.trim(),
+        email: $('c-email').value.trim(),
+        address: $('c-addr').value.trim(),
+        esign_account: $('c-esign').value.trim(),
+        bank_accounts: accounts,
+        file_urls: fileUrls,
+        status: 'pending', stage_idx: 0
+      };
+    } else {
+      row = {
+        apply_type:'person',
+        name: $('p-name').value.trim(),
+        credit_code: $('p-idno').value.trim(),
+        legal_person: $('p-name').value.trim(),
+        contact: $('p-name').value.trim(),
+        phone: $('p-phone').value.trim(),
+        email: $('p-email').value.trim(),
+        address: $('p-addr').value.trim(),
+        esign_account: $('p-esign').value.trim(),
+        biz_name: $('p-biz-name').value.trim(),
+        biz_no: $('p-biz-no').value.trim(),
+        bank_accounts: accounts,
+        file_urls: fileUrls,
+        status: 'pending', stage_idx: 0
+      };
+    }
+    // 3. 写入数据库
+    await insertApply(row);
+    // 4. 成功页
+    $('footer').style.display='none';
+    [0,1,2,3].forEach(i=>$('pane-'+i).style.display='none');
+    $('steps').style.display='none';
+    $('pane-done').style.display='';
+    window.scrollTo(0,0);
+  }catch(e){
+    toast('提交失败：'+e.message);
+    $('btn-next').disabled = false;
+    $('btn-next').textContent = '提交申请';
+  }
+}
+</script>
+</body>
+</html>
